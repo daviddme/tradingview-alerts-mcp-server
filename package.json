@@ -1,0 +1,26 @@
+{
+  "name": "tradingview-alerts-mcp-server",
+  "version": "1.0.0",
+  "description": "MCP server to create, list, pause, resume and delete TradingView alerts. Manage Pine strategy alerts and webhooks from Claude, Claude Desktop or Cursor.",
+  "license": "MIT",
+  "keywords": [
+    "mcp", "mcp-server", "model-context-protocol", "tradingview", "tradingview-alerts",
+    "alerts", "pine-script", "pinescript", "trading", "trading-bot", "webhook",
+    "claude", "claude-desktop", "cursor", "ai-agents", "algorithmic-trading"
+  ],
+  "homepage": "https://github.com/daviddme/tradingview-alerts-mcp-server#readme",
+  "repository": { "type": "git", "url": "git+https://github.com/daviddme/tradingview-alerts-mcp-server.git" },
+  "bugs": { "url": "https://github.com/daviddme/tradingview-alerts-mcp-server/issues" },
+  "type": "module",
+  "engines": { "node": ">=20.0.0" },
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "vitest run",
+    "smoke": "node scripts/smoke.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.29.0",
+    "zod": "^4.4.3"
+  },
+  "devDependencies": { "vitest": "^2.1.9" }
+}

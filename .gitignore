@@ -1,0 +1,9 @@
+node_modules/
+
+# NEVER COMMIT: live TradingView session credentials
+auth.json
+.env
+*.local.json
+
+.DS_Store
+*.log

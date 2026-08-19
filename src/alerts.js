@@ -10,7 +10,8 @@
  *   stop_alerts     pause      (plural, takes alert_ids[])
  *   restart_alerts  resume     (plural, takes alert_ids[])
  *   delete_alerts   delete     (plural, takes alert_ids[])
- *   list_fires      firing history
+ *   list_fires      firing history (POST-only with body {"payload":{}}; the GET
+ *                   path answers no_such_endpoint)
  *
  * There is no modify/edit endpoint. Changing an alert means deleting it and
  * creating a replacement.
@@ -25,7 +26,7 @@ export async function listAlerts(auth) {
 }
 
 export async function listFires(auth) {
-  const raw = await getAlerts(auth, 'list_fires');
+  const raw = await postAlerts(auth, 'list_fires', { payload: {} });
   return raw ?? [];
 }
 

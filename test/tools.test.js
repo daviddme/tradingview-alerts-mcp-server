@@ -37,7 +37,12 @@ function installFetchStub() {
       alertsOnAccount = alertsOnAccount.filter((a) => !body.payload.alert_ids.includes(a.alert_id));
       return json({ s: 'ok', r: null });
     }
-    if (u.includes('/list_fires')) return json({ s: 'ok', r: [{ alert_id: 1, fire_time: 'x' }] });
+    if (u.includes('/list_fires')) {
+      // The live endpoint only exists as POST with body {"payload":{}}; GET
+      // answers no_such_endpoint.
+      if (opts.method !== 'POST') return json({ s: 'error', err: { code: 'no_such_endpoint' } });
+      return json({ s: 'ok', r: [{ alert_id: 1, fire_time: 'x' }] });
+    }
     throw new Error(`unstubbed ${u}`);
   });
 }
